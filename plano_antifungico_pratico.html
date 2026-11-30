@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plano Antifúngico Prático — Zero Lactose & Saciedade Real</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f6f5f0;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-active {
+      background-color: #245c4c;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(36, 92, 76, 0.25);
+    }
+    .smooth-transition {
+      transition: all 0.2s ease-in-out;
+    }
+    /* Ocultar barra de rolagem horizontal mantendo scroll fluido */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Cabeçalho Principal -->
+  <header class="bg-gradient-to-br from-[#1b493c] via-[#245c4c] to-[#2f735f] text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-5 sm:py-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-full">
+              Zero Lactose • Alta Saciedade
+            </span>
+            <span id="saveIndicator" class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-emerald-950/40 text-emerald-100 px-2.5 py-1 rounded-full border border-white/15">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Salvo automaticamente
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Plano Antifúngico Prático</h1>
+          <p class="text-emerald-100 text-xs sm:text-sm mt-1">
+            21 anos • 66,6 kg • 1,66 m • Adaptado para cozinha de 5 pessoas & rotina real
+          </p>
+        </div>
+
+        <!-- Controles de Dia do Ciclo + Backup Rápido -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-3.5 py-2.5 flex items-center gap-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-emerald-100 font-semibold">Ciclo 28 Dias</p>
+              <p class="text-base sm:text-lg font-extrabold leading-tight">Dia <span id="dayCount">1</span> / 28</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeProtocolDay(-1)" aria-label="Dia anterior" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 font-bold text-base flex items-center justify-center smooth-transition">−</button>
+              <button onclick="changeProtocolDay(1)" aria-label="Próximo dia" class="w-8 h-8 rounded-xl bg-white text-[#1b493c] hover:bg-emerald-50 font-bold text-base flex items-center justify-center smooth-transition">+</button>
+            </div>
+          </div>
+
+          <button onclick="openBackupModal()" class="bg-[#d97757] hover:bg-[#c56546] text-white font-bold text-xs px-3.5 py-3 rounded-2xl shadow-sm flex items-center gap-1.5 smooth-transition">
+            <span>💾</span>
+            <span>Backup / Salvar Código</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seletor de Modo de Rotina (3 Modos) -->
+      <div class="mt-5 bg-black/15 p-1.5 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-2">
+        <button id="btnModeProvas" onclick="setRoutineMode('provas')" class="rounded-xl px-4 py-3 text-left flex items-center justify-between smooth-transition border-2 border-transparent">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider opacity-80">Rotina 1 • Semana de Aula</div>
+            <div class="font-bold text-sm">📚 Semana de Provas</div>
+            <div class="text-xs opacity-90 mt-0.5">Casa 8h • Academia 14h–17:50h • Facul 00h</div>
+          </div>
+          <span id="badgeProvas" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-[#1b493c]">Ativo</span>
+        </button>
+
+        <button id="btnModeFerias" onclick="setRoutineMode('ferias')" class="rounded-xl px-4 py-3 text-left flex items-center justify-between smooth-transition border-2 border-transparent">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider opacity-80">Rotina 2 • Pós-Provas</div>
+            <div class="font-bold text-sm">💪 Férias + Trabalho & Treino</div>
+            <div class="text-xs opacity-90 mt-0.5">Serviço até 18:30h • Treino até 20h</div>
+          </div>
+          <span id="badgeFerias" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-[#1b493c]">Ativo</span>
+        </button>
+
+        <button id="btnModeFds" onclick="setRoutineMode('fds')" class="rounded-xl px-4 py-3 text-left flex items-center justify-between smooth-transition border-2 border-transparent">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider opacity-80">Rotina 3 • Sábado & Domingo</div>
+            <div class="font-bold text-sm">☀️ Fim de Semana</div>
+            <div class="text-xs opacity-90 mt-0.5">Horários flexíveis • Churrasco & Saídas</div>
+          </div>
+          <span id="badgeFds" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-[#1b493c]">Ativo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegação Principal por Abas -->
+  <nav class="sticky top-0 z-20 bg-[#fdfcf9]/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
+      <button onclick="switchTab('cardapio')" id="tab-cardapio" class="tab-active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap smooth-transition">
+        🍽️ Cardápio & Rotina (5 Opções)
+      </button>
+      <button onclick="switchTab('compras')" id="tab-compras" class="bg-stone-100 text-stone-700 hover:bg-stone-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap smooth-transition">
+        🛒 Lista de Compras
+      </button>
+      <button onclick="switchTab('substituicoes')" id="tab-substituicoes" class="bg-stone-100 text-stone-700 hover:bg-stone-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap smooth-transition">
+        🔄 Não Tenho em Casa
+      </button>
+      <button onclick="switchTab('suplementos')" id="tab-suplementos" class="bg-stone-100 text-stone-700 hover:bg-stone-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap smooth-transition">
+        💊 Suplementos & 28 Dias
+      </button>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- ABA 1: CARDÁPIO, ÁGUA E CHÁS -->
+    <section id="view-cardapio" class="space-y-5">
+
+      <!-- Barra de Hidratação Rápida -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200/90">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-lg">💧</span>
+              <h2 class="font-bold text-slate-800 text-base">Hidratação de Hoje</h2>
+              <span id="waterTargetLabel" class="text-xs font-bold bg-sky-50 text-sky-800 px-2.5 py-0.5 rounded-full border border-sky-200">
+                Meta: 2.500 ml
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Beba antes das refeições para ajudar na saciedade e evitar dor de cabeça na adaptação.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="addWater(250)" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm smooth-transition">+250 ml</button>
+            <button onclick="addWater(500)" class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold smooth-transition">+500 ml</button>
+            <button onclick="undoWater()" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold smooth-transition">Desfazer</button>
+          </div>
+        </div>
+
+        <div class="mt-3.5">
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span id="waterCurrentText" class="text-sky-800">0 ml bebidos hoje</span>
+            <span id="waterPercentText" class="text-slate-600">0%</span>
+          </div>
+          <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden border border-stone-200">
+            <div id="waterProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-teal-500 rounded-full smooth-transition" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner Antifome / Saciedade -->
+      <div class="bg-[#fdf6f0] border border-[#ebd3c3] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-base">🛡️</span>
+            <h3 id="routineTitle" class="font-bold text-[#5c2c1d] text-sm sm:text-base">Rotina: Semana de Provas</h3>
+          </div>
+          <p id="routineSummary" class="text-xs sm:text-sm text-[#733a28] mt-1 leading-relaxed">
+            Todas as 5 opções de cada refeição foram reforçadas com proteína + fibra + gordura boa para acabar com a fome do primeiro dia.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="resetMealsCheck()" class="px-3 py-2 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 text-xs font-bold smooth-transition">
+            Limpar Checks
+          </button>
+          <button onclick="randomizeAllMeals()" class="px-3.5 py-2 rounded-xl bg-[#245c4c] hover:bg-[#1b493c] text-white text-xs font-bold shadow-sm smooth-transition">
+            🎲 Variar Tudo
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista de Cards de Refeições (Cada uma com 5 opções) -->
+      <div id="mealsContainer" class="space-y-4"></div>
+
+      <!-- Checklist Diário de Chás Antifúngicos -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/90">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-800">🍵 Chás Antifúngicos & Digestivos de Hoje</h2>
+            <p class="text-xs text-slate-600">Tome 2 a 3 xícaras (200 ml) ao dia, sem açúcar ou mel. Marque os que já tomou:</p>
+          </div>
+          <span class="self-start text-xs font-bold text-[#245c4c] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+            Zero açúcar / mel
+          </span>
+        </div>
+        <div id="teasChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+    </section>
+
+    <!-- ABA 2: LISTA DE COMPRAS INTERATIVA -->
+    <section id="view-compras" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/90">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-100">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-800">🛒 Lista de Compras Econômica</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Pensada para o mercado comum, sem itens caros e servindo para você e as 5 pessoas da casa.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span id="shoppingCounter" class="text-xs font-bold bg-emerald-50 text-[#245c4c] border border-emerald-200 px-3 py-1.5 rounded-xl">
+              0 / 0 pegos
+            </span>
+            <button onclick="resetShoppingList()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold smooth-transition">
+              Desmarcar Tudo
+            </button>
+          </div>
+        </div>
+
+        <!-- Adicionar Item Personalizado -->
+        <form onsubmit="addCustomShoppingItem(event)" class="mt-4 flex flex-col sm:flex-row gap-2">
+          <input
+            type="text"
+            id="customShopInput"
+            placeholder="Adicionar item extra na lista (ex.: folha de louro, berinjela...)"
+            class="flex-1 rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#245c4c]"
+          />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#245c4c] hover:bg-[#1b493c] text-white text-xs sm:text-sm font-bold shrink-0 smooth-transition">
+            + Adicionar Item
+          </button>
+        </form>
+
+        <!-- Categorias da Lista de Compras -->
+        <div id="shoppingContainer" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: SUBSTITUIÇÕES ("NÃO TENHO EM CASA") -->
+    <section id="view-substituicoes" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/90">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-800">🔄 Não Tenho em Casa — O Que Fazer?</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Acabou o ovo, não tem abacate ou não dá para fazer arroz separado? Veja as trocas rápidas que mantêm a saciedade e o tratamento.
+        </p>
+
+        <!-- Filtros por Categoria -->
+        <div class="flex flex-wrap gap-2 mt-4" id="subFilters">
+          <button onclick="filterSubs('todas')" data-cat="todas" class="sub-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#245c4c] text-white">Todas</button>
+          <button onclick="filterSubs('emergencia')" data-cat="emergencia" class="sub-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">🚨 Acabou o Ovo / Emergência</button>
+          <button onclick="filterSubs('frutas')" data-cat="frutas" class="sub-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">🍎 Frutas</button>
+          <button onclick="filterSubs('carbos')" data-cat="carbos" class="sub-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">🥔 Comida da Família</button>
+          <button onclick="filterSubs('lanches')" data-cat="lanches" class="sub-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">🥜 Lanches & Sem Lactose</button>
+          <button onclick="filterSubs('chas')" data-cat="chas" class="sub-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">🍵 Chás & Temperos</button>
+        </div>
+
+        <div id="subsList" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ABA 4: SUPLEMENTOS, 28 DIAS & REINTRODUÇÃO -->
+    <section id="view-suplementos" class="hidden space-y-5">
+      <!-- Calendário Interativo de 28 Dias -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/90">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-800">📅 Calendário do Protocolo (28 Dias / 4 Semanas)</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Toque nos dias concluídos para acompanhar sua evolução até a fase de reintrodução.</p>
+          </div>
+          <span id="daysCompletedBadge" class="self-start sm:self-center text-xs font-bold bg-emerald-50 text-[#245c4c] border border-emerald-200 px-3 py-1.5 rounded-full">
+            0 / 28 dias concluídos
+          </span>
+        </div>
+        <div id="daysGrid" class="grid grid-cols-7 gap-2 mt-3"></div>
+      </div>
+
+      <!-- Checklist de Suplementação -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/90">
+        <h2 class="text-lg font-extrabold text-slate-800">💊 Protocolo de Suplementação (Flora Intestinal & Vaginal)</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">
+          Ativos que combatem fungos seletivamente sem destruir os lactobacilos bons. Marque o que já tomou hoje:
+        </p>
+        <div id="supplementsChecklist" class="space-y-3"></div>
+        <div class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-950">
+          <strong>Orientação clínica:</strong> Leve esta tabela a um médico ou nutricionista para ajustar as dosagens exatas ao seu histórico e exames.
+        </div>
+      </div>
+
+      <!-- Guia de Reintrodução pós 4 semanas -->
+      <div class="bg-[#fdf6f0] border border-[#ebd3c3] rounded-2xl p-5 space-y-2.5">
+        <h3 class="font-extrabold text-[#5c2c1d] text-base">🌱 O que fazer após completar as 4 Semanas (Reintrodução)</h3>
+        <p class="text-xs sm:text-sm text-[#733a28] leading-relaxed">
+          O protocolo mais restritivo dura <strong>3 a 4 semanas</strong> (não é para a vida toda). A partir da 5ª semana, se os sintomas melhoraram:
+        </p>
+        <ul class="text-xs sm:text-sm text-[#733a28] list-disc pl-5 space-y-1">
+          <li><strong>Semana 5:</strong> Reintroduza 1 fruta mais doce por vez (ex.: mamão ou banana prata) em porção moderada e observe por 3 dias.</li>
+          <li><strong>Semana 6:</strong> Aumente levemente carboidratos naturais (arroz, feijão, raízes) mantendo o açúcar refinado e o álcool bem reduzidos.</li>
+          <li><strong>Manutenção:</strong> Continue com boa hidratação, temperos antifúngicos (alho, orégano, cúrcuma) e evite laticínios com lactose.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de Backup / Exportação / Restauração de Código -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <h3 class="font-extrabold text-lg text-slate-800">💾 Backup & Restauração do Progresso</h3>
+        <button onclick="closeBackupModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Seu progresso já é salvo <strong>automaticamente</strong> neste navegador. Caso você troque de aparelho, limpe o navegador ou abra em outra janela, copie seu <strong>Código de Backup</strong> abaixo e cole aqui quando quiser restaurar tudo:
+      </p>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Seu Código Atual de Progresso</label>
+        <textarea id="backupCodeBox" rows="4" class="w-full rounded-xl border border-stone-300 bg-stone-50 p-3 text-xs font-mono text-slate-700 focus:outline-none focus:border-[#245c4c]" placeholder="Cole aqui um código salvo anteriormente para restaurar..."></textarea>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="copyBackupCode()" class="flex-1 px-4 py-2.5 rounded-xl bg-[#245c4c] hover:bg-[#1b493c] text-white text-xs sm:text-sm font-bold smooth-transition">
+          📋 Copiar Código
+        </button>
+        <button onclick="restoreBackupCode()" class="flex-1 px-4 py-2.5 rounded-xl bg-[#d97757] hover:bg-[#c56546] text-white text-xs sm:text-sm font-bold smooth-transition">
+          ♻️ Restaurar Código
+        </button>
+      </div>
+
+      <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+        <button onclick="downloadBackupFile()" class="text-xs font-bold text-[#245c4c] hover:underline">
+          ⬇️ Baixar arquivo de backup (.json)
+        </button>
+        <button onclick="closeBackupModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast discreto de feedback -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none smooth-transition z-50">
+    Salvo!
+  </div>
+
+  <script>
+    // =========================================================================
+    // DADOS DAS ROTINAS — CADA REFEIÇÃO COM EXATAMENTE 5 OPÇÕES DE ALTA SACIEDADE
+    // =========================================================================
+    const ROUTINES = {
+      provas: {
+        title: "Rotina 1: Semana de Provas (Até 00h na faculdade)",
+        summary: "Refeições reforçadas com proteína, gordura boa e fibras acessíveis para você não passar fome e levar lanches prontos na bolsa.",
+        waterTarget: 2500,
+        meals: [
+          {
+            id: "cafe",
+            time: "08:30 – 09:00",
+            name: "Café da Manhã (Alta Saciedade)",
+            tip: "Comece sempre com 350 ml de água + limão/própolis. Nunca tome só chá ou café puro.",
+            options: [
+              {
+                title: "1. Ovos Mexidos Reforçados + Aveia & Coco",
+                desc: "3 ovos mexidos no azeite ou óleo de coco com orégano e cúrcuma + 2 col. sopa de aveia misturada com 1 col. sopa de coco ralado sem açúcar e canela (com um pouquinho de água morna para dar liga).",
+                benefit: "Proteína dos ovos + fibra da aveia + gordura antifúngica do coco seguram a fome até o almoço."
+              },
+              {
+                title: "2. Panquecão Proteico de Aveia, Ovo e Frango",
+                desc: "2 ovos batidos com 3 col. sopa de aveia em flocos finos + pitada de sal e orégano, dourada na frigideira e recheada com 3 col. sopa de frango desfiado.",
+                benefit: "Substitui o pão com muito mais proteína e evita queda de açúcar no meio da manhã."
+              },
+              {
+                title: "3. Ovos Mexidos + 1/2 Abacate com Limão e Sementes",
+                desc: "3 ovos mexidos com cebola, tomate e orégano + 1/2 abacate amassado com limão, pitada de sal e 1 col. sopa de semente de girassol ou chia.",
+                benefit: "A gordura boa do abacate retarda o esvaziamento do estômago e dá saciedade longa."
+              },
+              {
+                title: "4. Cuscuz de Aveia com Ovos e Azeite",
+                desc: "4 col. sopa de aveia hidratada com água e sal (cozida na frigideira tampada ou cuscuzeira por 3 min) + 2 ovos fritos no azeite ou cozidos + café/chá sem açúcar.",
+                benefit: "Textura parecida com cuscuz tradicional, zero farinha refinada e muita fibra."
+              },
+              {
+                title: "5. Mingau Cremoso de Aveia com Linhaça + 2 Ovos Cozidos",
+                desc: "3 col. sopa de aveia + 1 col. sopa de linhaça triturada + 1 col. sopa de coco ralado sem açúcar cozidos na água com canela + 2 ovos cozidos ao lado.",
+                benefit: "O gel da linhaça e da aveia preenche o estômago e melhora o funcionamento intestinal."
+              }
+            ]
+          },
+          {
+            id: "almoco",
+            time: "11:45 – 12:15",
+            name: "Almoço (Comida das 5 pessoas adaptada)",
+            tip: "Monte o prato na ordem: primeiro salada/legumes, depois proteína, e por último a porção controlada de carboidrato.",
+            options: [
+              {
+                title: "1. Prato da Família Reforçado (Carne/Frango + Legumes)",
+                desc: "150g de frango ou carne da panela da família + prato bem cheio de salada crua (alface, tomate, pepino, cebola, alho e azeite) + legumes refogados + 2 col. sopa rasas do arroz da casa.",
+                benefit: "Aumentar a porção de carne e salada resolve a fome sem precisar cozinhar arroz integral separado."
+              },
+              {
+                title: "2. Carne Moída com Legumes + Abóbora Cabotiá",
+                desc: "150g de carne moída refogada com bastante alho, cebola, tomate e orégano + 4 col. sopa de abóbora cabotiá cozida + salada verde com azeite e limão.",
+                benefit: "A abóbora dá muito volume no prato com pouca carga glicêmica."
+              },
+              {
+                title: "3. Frango Desfiado Cremoso + Batata-Doce ou Inhame",
+                desc: "150g de frango desfiado refogado com cúrcuma, alho e cheiro-verde + 1 pedaço médio de batata-doce ou inhame cozido + salada crua com sementes de abóbora.",
+                benefit: "Combinação clássica de alta saciedade que sustenta toda a tarde de trabalho."
+              },
+              {
+                title: "4. Omeletão de Forno da Família + Feijão e Salada",
+                desc: "3 ovos batidos com cenoura ralada, tomate, cebola, cheiro-verde e orégano + 1 concha pequena de feijão bem cozido (se tolerar bem) + salada de folhas à vontade.",
+                benefit: "Econômico, rápido para dias corridos e rico em ferro e fibras."
+              },
+              {
+                title: "5. Sardinha ou Peixe Assado com Legumes e Farofa de Aveia",
+                desc: "150g de peixe assado ou 1 lata de sardinha (escorrida) + legumes assados/cozidos + 2 col. sopa de aveia tostada no alho, cebola e azeite + salada verde.",
+                benefit: "Ômega-3 anti-inflamatório + farofinha caseira de aveia que dá sensação de comida completa."
+              }
+            ]
+          },
+          {
+            id: "lanche_tarde",
+            time: "13:15 (Antes do trabalho)",
+            name: "Pré-Trabalho (Em casa antes de sair)",
+            tip: "Coma antes de ir para a academia às 13:30h para não chegar com fome no meio da tarde.",
+            options: [
+              {
+                title: "1. Maçã com Canela + 2 Ovos Cozidos",
+                desc: "1 maçã média com casca polvilhada com canela + 2 ovos cozidos temperados com sal, azeite e orégano.",
+                benefit: "A dupla proteína + fibra da maçã segura a fome por até 4 horas."
+              },
+              {
+                title: "2. Pasta de Abacate com Ovo Cozido",
+                desc: "1/2 abacate amassado com limão, sal e tomate picadinho + 2 ovos cozidos picados misturados (vira uma maionese proteica sem lactose!).",
+                benefit: "Super cremoso, mata a vontade de lanche pastoso e sustenta muito."
+              },
+              {
+                title: "3. Panqueca Fria de Aveia com Coco e Canela",
+                desc: "Panqueca feita de manhã (2 ovos + 2 col. sopa de aveia + 1 col. sopa de coco ralado sem açúcar + canela).",
+                benefit: "Prática, docinha naturalmente pelo coco e canela, sem usar açúcar."
+              },
+              {
+                title: "4. Mix Salgado de Sementes + Coco Fresco",
+                desc: "2 col. sopa de sementes de abóbora e girassol tostadas na frigideira com sal e orégano + 4 pedaços de coco fresco.",
+                benefit: "Rico em zinco, magnésio e ácidos graxos antifúngicos."
+              },
+              {
+                title: "5. Patê Caseiro de Frango com Cenoura Ralada",
+                desc: "4 col. sopa de frango desfiado do almoço misturado com 1 col. sopa de azeite, cenoura ralada, limão e orégano.",
+                benefit: "Aproveita o almoço, tem zero carboidrato simples e zero fome."
+              }
+            ]
+          },
+          {
+            id: "faculdade",
+            time: "19:30 – 20:30",
+            name: "Lanche da Faculdade (Na bolsa)",
+            tip: "Deixe pronto no potinho antes das 13:30h para não depender da cantina.",
+            options: [
+              {
+                title: "1. Bolinhos Salgados de Frango com Aveia (3 unidades)",
+                desc: "Misture 4 col. sopa de frango desfiado + 1 ovo + 2 col. sopa de aveia + alho/orégano e doure na frigideira ou airfryer. Leve no potinho.",
+                benefit: "Parece salgado de lanchonete, sustenta de verdade e não estraga na bolsa."
+              },
+              {
+                title: "2. 2 Ovos Cozidos + Mix de Castanhas/Sementes",
+                desc: "2 ovos cozidos já descascados com sal e orégano + 1 punhado cheio (25g) de sementes de girassol/abóbora ou castanha-do-pará.",
+                benefit: "Proteína completa + gordura boa para aguentar a aula até meia-noite."
+              },
+              {
+                title: "3. Crepioca Recheada de Carne Moída ou Sardinha",
+                desc: "2 ovos + 2 col. sopa de aveia na frigideira, recheada com carne moída refogada ou pasta de sardinha com tomate.",
+                benefit: "Fácil de comer no intervalo sem precisar de talher."
+              },
+              {
+                title: "4. Maçã + Coco Fresco + Sementes de Abóbora",
+                desc: "1 maçã inteira + 4 pedaços de coco fresco + 2 col. sopa de sementes de abóbora.",
+                benefit: "Mastigação prolongada que envia sinal rápido de saciedade ao cérebro."
+              },
+              {
+                title: "5. Mini Omelete de Forno com Legumes (2 fatias)",
+                desc: "3 ovos assados com abobrinha ralada, frango desfiado, cebola e orégano — corte em pedaços e leve na marmitinha.",
+                benefit: "Prático, gostoso frio e mantém a glicemia estável à noite."
+              }
+            ]
+          },
+          {
+            id: "jantar",
+            time: "00:00 – 00:20",
+            name: "Ceia / Jantar Leve ao Chegar em Casa",
+            tip: "Deixe separado desde o almoço para só esquentar ou montar em 3 minutos antes de dormir.",
+            options: [
+              {
+                title: "1. Caldo Cremoso de Abóbora com Frango Desfiado",
+                desc: "1 prato fundo de caldo de abóbora cabotiá batida com gengibre e alho + 120g de frango desfiado + 1 col. sopa de linhaça.",
+                benefit: "Sacia muito sem pesar no estômago na hora de deitar."
+              },
+              {
+                title: "2. Omelete Rápido de 2 a 3 Ovos com Tomate e Orégano",
+                desc: "2 a 3 ovos mexidos ou omelete com tomate, cebola e folhas verdes picadas + chá de camomila ou erva-doce.",
+                benefit: "Pronto em 4 minutos e evita ir dormir com estômago roncando."
+              },
+              {
+                title: "3. Sardinha ou Atum com Salada de Tomate, Pepino e Azeite",
+                desc: "1 lata de sardinha (escorrida) + tomate, pepino, cebola, limão, orégano e 1 col. sopa de azeite.",
+                benefit: "Zero fogão à meia-noite e excelente aporte proteico noturno."
+              },
+              {
+                title: "4. Carne Moída Refogada com Chuchu ou Abobrinha",
+                desc: "120g de carne moída (já pronta do almoço) aquecida com abobrinha ou chuchu picadinho.",
+                benefit: "Leve, rico em zinco e ferro, sem fermentação noturna."
+              },
+              {
+                title: "5. Sopa Rápida de Legumes com Ovo Pochê / Mexido",
+                desc: "Caldo caseiro de legumes (abóbora, chuchu, cenoura, alho e cúrcuma) com 2 ovos cozidos diretamente no caldo quente.",
+                benefit: "Reconfortante, barato e aquece o corpo antes de dormir."
+              }
+            ]
+          }
+        ]
+      },
+      ferias: {
+        title: "Rotina 2: Férias + Trabalho & Treino (Treino até 20h)",
+        summary: "Com treino das 18h às 20h e jantar em casa mais cedo, distribuímos melhor a proteína e a energia para você não sentir fraqueza nem fome.",
+        waterTarget: 2800,
+        meals: [
+          {
+            id: "cafe",
+            time: "08:30 – 09:00",
+            name: "Café da Manhã",
+            tip: "Comece com 350 ml de água + limão/própolis.",
+            options: [
+              {
+                title: "1. 3 Ovos Mexidos + Aveia com Coco e Canela",
+                desc: "3 ovos mexidos no azeite ou óleo de coco com orégano + 2 col. sopa de aveia hidratada com 1 col. sopa de coco ralado sem açúcar e canela.",
+                benefit: "Proteína alta + energia gradual para o dia."
+              },
+              {
+                title: "2. Panquecão de Aveia e Ovo Recheado com Frango",
+                desc: "2 ovos + 3 col. sopa de aveia + orégano na frigideira, recheado com 3 col. sopa de frango desfiado.",
+                benefit: "Alta saciedade logo na primeira refeição."
+              },
+              {
+                title: "3. Ovos Mexidos + 1/2 Abacate com Limão",
+                desc: "3 ovos mexidos com cúrcuma + 1/2 abacate com limão e 1 col. sopa de chia.",
+                benefit: "Gordura boa + fibra que seguram o apetite até o almoço."
+              },
+              {
+                title: "4. Cuscuz de Aveia com 2 Ovos e Azeite",
+                desc: "4 col. sopa de aveia hidratada e cozida no vapor/frigideira + 2 ovos + chá de gengibre ou café sem açúcar.",
+                benefit: "Refeição forte e muito econômica."
+              },
+              {
+                title: "5. Mingau de Aveia e Linhaça + 2 Ovos Cozidos",
+                desc: "3 col. sopa de aveia + 1 col. sopa de linhaça cozidos na água com canela + 2 ovos cozidos.",
+                benefit: "Excelente para o intestino e saciedade prolongada."
+              }
+            ]
+          },
+          {
+            id: "almoco",
+            time: "11:45 – 12:15",
+            name: "Almoço (Comida da família adaptada)",
+            tip: "Já deixe separado o jantar pós-treino enquanto cozinha para as 5 pessoas.",
+            options: [
+              {
+                title: "1. Prato da Família Reforçado (Carne/Frango + Legumes)",
+                desc: "150g de frango ou carne + salada crua farta com alho, cebola e azeite + legumes + 2 col. sopa rasas do arroz da família OU 1 pedaço de batata-doce.",
+                benefit: "Garante energia para o trabalho e para o treino do fim da tarde."
+              },
+              {
+                title: "2. Carne Moída com Abóbora Cabotiá e Salada",
+                desc: "150g de carne moída refogada com tomate, cebola e tomilho + 4 col. sopa de abóbora + salada verde.",
+                benefit: "Fácil de digerir e rico em minerais."
+              },
+              {
+                title: "3. Frango Grelhado/Desfiado + Inhame ou Batata-Doce",
+                desc: "150g de frango com cúrcuma + 1 pedaço médio de inhame ou batata-doce cozida + brócolis/abobrinha.",
+                benefit: "Carboidrato limpo que ajuda no rendimento do treino."
+              },
+              {
+                title: "4. Omeletão Completo + Feijão e Salada",
+                desc: "3 ovos com legumes picados e orégano + 1 concha pequena de feijão + salada crua.",
+                benefit: "Proteína e fibra acessíveis."
+              },
+              {
+                title: "5. Peixe ou Sardinha Assada + Legumes e Farofa de Aveia",
+                desc: "150g de peixe ou sardinha + legumes + 2 col. sopa de aveia dourada no alho e azeite.",
+                benefit: "Rico em ômega-3 e muito saciante."
+              }
+            ]
+          },
+          {
+            id: "pre_treino",
+            time: "16:45 – 17:30",
+            name: "Lanche Pré-Treino (Na academia)",
+            tip: "Dá força para treinar das 18h às 20h sem sentir tontura ou fome.",
+            options: [
+              {
+                title: "1. Maçã com Canela + 2 Ovos Cozidos",
+                desc: "1 maçã média com casca e canela + 2 ovos cozidos com sal e orégano.",
+                benefit: "Energia estável + aminoácidos para proteger a massa muscular."
+              },
+              {
+                title: "2. Panqueca de Aveia com Coco Ralado",
+                desc: "2 ovos + 2 col. sopa de aveia + 1 col. sopa de coco ralado sem açúcar e canela (feita antes de sair de casa).",
+                benefit: "Combustível eficiente sem açúcar refinado."
+              },
+              {
+                title: "3. Pasta de Abacate com Ovo Cozido",
+                desc: "1/2 abacate amassado com limão + 2 ovos cozidos picados com sal e orégano.",
+                benefit: "Segura a fome durante todo o treino e o trajeto de volta."
+              },
+              {
+                title: "4. Bolinhos de Frango com Aveia (3 unidades)",
+                desc: "Frango desfiado + ovo + aveia dourados na frigideira.",
+                benefit: "Lanche salgado forte e fácil de comer rápido entre atendimentos."
+              },
+              {
+                title: "5. Coco Fresco + Sementes de Abóbora/Girassol + 1 Ovo",
+                desc: "4 pedaços de coco fresco + 2 col. sopa de sementes + 1 ovo cozido.",
+                benefit: "Energia rápida de gorduras boas (TCM do coco) sem alimentar fungos."
+              }
+            ]
+          },
+          {
+            id: "pos_treino",
+            time: "20:15 – 21:00",
+            name: "Jantar Pós-Treino (Em casa)",
+            tip: "Refeição completa para recuperar os músculos e dormir satisfeita.",
+            options: [
+              {
+                title: "1. Frango ou Carne + Batata-Doce/Abóbora + Legumes",
+                desc: "150g de frango ou carne + 4 col. sopa de batata-doce ou abóbora assada + legumes refogados no alho e azeite.",
+                benefit: "Repõe energia muscular sem pico exagerado de insulina."
+              },
+              {
+                title: "2. Omeletão Pós-Treino (3 Ovos) + Salada Completa",
+                desc: "3 ovos recheados com frango desfiado ou sardinha, tomate, cebola e orégano + salada verde.",
+                benefit: "Alta dose de proteína para recuperação noturna."
+              },
+              {
+                title: "3. Creme de Abóbora com Gengibre + Carne Moída",
+                desc: "1 prato fundo de creme de abóbora + 150g de carne moída refogada + 1 col. sopa de linhaça.",
+                benefit: "Acalma a inflamação pós-treino e sustenta muito."
+              },
+              {
+                title: "4. Prato da Família Adaptado (Carne + Arroz + Salada)",
+                desc: "150g de carne/frango + salada crua farta + 2 col. sopa rasas do arroz da família.",
+                benefit: "Praticidade total ao chegar cansada do treino."
+              },
+              {
+                title: "5. Sardinha/Atum Refogado com Legumes e Ovo Cozido",
+                desc: "1 lata de sardinha refogada com tomate, cebola, pimentão e abobrinha + 1 ovo cozido + azeite.",
+                benefit: "Rico em proteínas e ômega-3, pronto em 10 minutos."
+              }
+            ]
+          },
+          {
+            id: "ceia",
+            time: "22:30 – 23:00",
+            name: "Ceia / Chá Calmante & Probiótico",
+            tip: "Finalize a meta de 2.800 ml de água e tome seu probiótico antes de dormir.",
+            options: [
+              {
+                title: "1. Chá de Camomila com Erva-Doce",
+                desc: "200 ml de infusão quente sem açúcar + últimos 250 ml de água.",
+                benefit: "Reduz cortisol pós-treino e melhora o sono."
+              },
+              {
+                title: "2. Chá de Melissa (Erva-Cidreira) com Gengibre",
+                desc: "200 ml de infusão de melissa com 1 rodela de gengibre.",
+                benefit: "Relaxa o intestino e o sistema nervoso."
+              },
+              {
+                title: "3. Chá de Laranja-da-Bahia com Cravo e Canela",
+                desc: "Casca de laranja-da-bahia bem lavada fervida com 3 cravos e 1 pau de canela (sem adoçar).",
+                benefit: "Aromático, antifúngico e tira vontade de doce à noite."
+              },
+              {
+                title: "4. Se ainda tiver fome: 1 Ovo Cozido + Chá Calmante",
+                desc: "1 ovo cozido com pitada de sal e orégano + 200 ml de chá de camomila.",
+                benefit: "Corta qualquer fome noturna sem atrapalhar a digestão."
+              },
+              {
+                title: "5. Se quiser algo doce: 1/2 Maçã Cozida com Canela",
+                desc: "1/2 maçã picada aquecida na frigideira ou micro-ondas com canela e 1 col. chá de coco ralado sem açúcar.",
+                benefit: "Sobremesa quente sem açúcar que acalma o apetite."
+              }
+            ]
+          }
+        ]
+      },
+      fds: {
+        title: "Rotina 3: Fim de Semana (Sábado e Domingo)",
+        summary: "Horários flexíveis com muita saciedade, opções para churrasco/saídas e alternativas caso acabe algum ingrediente em casa.",
+        waterTarget: 2500,
+        meals: [
+          {
+            id: "fds_cafe",
+            time: "09:00 – 10:00",
+            name: "Café da Manhã Reforçado",
+            tip: "Comece com 350 ml de água + limão. Capriche na proteína para não passar o dia beliscando.",
+            options: [
+              {
+                title: "1. 3 Ovos Mexidos + Aveia com Coco e Canela",
+                desc: "3 ovos mexidos no azeite ou óleo de coco com orégano + 2 col. sopa de aveia com 1 col. sopa de coco ralado sem açúcar e canela + café/chá sem açúcar.",
+                benefit: "Café completo de fim de semana que segura a fome até o almoço."
+              },
+              {
+                title: "2. Omelete Caprichado de Fim de Semana",
+                desc: "3 ovos batidos com tomate, cebola, cheiro-verde, frango desfiado ou carne moída e bastante orégano + 1/2 abacate com limão.",
+                benefit: "Alta densidade proteica e gorduras boas."
+              },
+              {
+                title: "3. Panquecão de Aveia e Ovo com Coco Ralado",
+                desc: "2 ovos + 3 col. sopa de aveia + 1 col. sopa de coco ralado sem açúcar + canela na frigideira.",
+                benefit: "Saboroso, sem lactose e sem farinha branca."
+              },
+              {
+                title: "4. Cuscuz de Aveia com 2 Ovos Fritos no Azeite",
+                desc: "4 col. sopa de aveia hidratada e cozida + 2 ovos no azeite + 4 pedaços de coco fresco.",
+                benefit: "Sustância de sobra usando itens simples de despensa."
+              },
+              {
+                title: "5. Panqueca Salgada de Aveia Recheada com Sardinha/Frango",
+                desc: "2 ovos + 2 col. sopa de aveia + orégano, recheada com sardinha amassada com tomate ou frango desfiado.",
+                benefit: "Ótima opção salgada para começar o sábado ou domingo."
+              }
+            ]
+          },
+          {
+            id: "fds_almoco",
+            time: "12:30 – 14:00",
+            name: "Almoço em Família / Churrasco",
+            tip: "No churrasco: coma primeiro carnes e salada/vinagrete. Evite pão de alho, queijo coalho (lactose), maionese pronta e álcool/refrigerante.",
+            options: [
+              {
+                title: "1. Churrasco Estratégico (Carnes + Vinagrete + Salada)",
+                desc: "Carnes variadas ou espetinhos (bovina, frango, coração) + vinagrete à vontade (tomate, cebola, cheiro-verde, azeite e limão/vinagre de maçã) + salada verde + 2 col. sopa do arroz da casa ou batata-doce.",
+                benefit: "Proteínas e gorduras do churrasco dão saciedade máxima sem alimentar fungos."
+              },
+              {
+                title: "2. Almoço de Domingo da Família Adaptado",
+                desc: "150g de frango assado, carne de panela ou pernil magro + salada crua com alho e azeite + legumes + 2 col. sopa rasas do arroz da família ou abóbora.",
+                benefit: "Você participa do almoço da família sem fazer comida separada."
+              },
+              {
+                title: "3. Peixe Assado ou Sardinha com Legumes e Farofa de Aveia",
+                desc: "150g de peixe assado com cebola, tomate, pimentão e azeite + 2 col. sopa de aveia dourada no alho e cebola + salada verde.",
+                benefit: "Leve, anti-inflamatório e muito nutritivo."
+              },
+              {
+                title: "4. Carne Moída Refogada com Abóbora Cabotiá e Salada",
+                desc: "150g de carne moída bem temperada + 4 col. sopa de abóbora + salada de folhas e tomate.",
+                benefit: "Barato, rende para as 5 pessoas e segura bem o apetite."
+              },
+              {
+                title: "5. Omeletão de Forno + Feijão e Salada",
+                desc: "3 ovos assados com legumes e frango desfiado + 1 concha pequena de feijão + salada crua.",
+                benefit: "Prático para domingos sem vontade de ficar muito tempo no fogão."
+              }
+            ]
+          },
+          {
+            id: "fds_tarde",
+            time: "16:00 – 17:00",
+            name: "Lanche da Tarde (Em casa ou passeando)",
+            tip: "Não esqueça da água à tarde! No fim de semana é fácil beber menos que os 2.500 ml.",
+            options: [
+              {
+                title: "1. Maçã com Canela + 2 Ovos Cozidos",
+                desc: "1 maçã média com casca e canela + 2 ovos cozidos temperados com azeite, sal e orégano.",
+                benefit: "Evita chegar morrendo de fome à noite."
+              },
+              {
+                title: "2. Pasta de Abacate com Ovo Cozido e Tomate",
+                desc: "1/2 abacate amassado com limão + 2 ovos cozidos picados + tomate e sal.",
+                benefit: "Cremoso, zero lactose e super saciante."
+              },
+              {
+                title: "3. Coco Fresco + Sementes de Abóbora/Girassol + Chá",
+                desc: "5 pedaços de coco fresco + 2 col. sopa de sementes tostadas + 200 ml de chá de laranja-da-bahia com cravo e canela.",
+                benefit: "Combate fungos e tira qualquer vontade de doce no fim de semana."
+              },
+              {
+                title: "4. Bolinhos de Frango com Aveia (3 unidades)",
+                desc: "Frango desfiado + ovo + aveia dourados na frigideira.",
+                benefit: "Lanche firme que substitui salgadinhos e biscoitos."
+              },
+              {
+                title: "5. Se acabou o ovo: Sardinha ou Frango com Abacate/Salada",
+                desc: "1 lata de sardinha ou 4 col. sopa de frango desfiado + 1/2 abacate ou salada de tomate, pepino e azeite.",
+                benefit: "Plano B perfeito quando falta ovo em casa no domingo."
+              }
+            ]
+          },
+          {
+            id: "fds_jantar",
+            time: "20:00 – 21:30",
+            name: "Jantar de Fim de Semana (Casa ou Saída)",
+            tip: "Se sair ou pedir comida: peça espetinhos de carne/frango com vinagrete, carne acebolada com salada ou peixe grelhado.",
+            options: [
+              {
+                title: "1. Saída / Delivery: Espetinhos ou Carne Acebolada",
+                desc: "2 espetinhos de carne ou frango (sem queijo coalho e sem farofa doce) + vinagrete e salada + água com gás e limão.",
+                benefit: "Permite sair no fim de semana mantendo 100% do protocolo."
+              },
+              {
+                title: "2. Em Casa: Omelete Recheado de Fim de Semana",
+                desc: "3 ovos com frango desfiado ou carne moída, tomate, cebola e orégano + salada verde.",
+                benefit: "Rápido, proteico e zero fome antes de dormir."
+              },
+              {
+                title: "3. Em Casa: Caldo Cremoso de Abóbora com Frango",
+                desc: "1 prato fundo de creme de abóbora com gengibre e alho + 130g de frango desfiado + 1 col. sopa de linhaça.",
+                benefit: "Anti-inflamatório e acolhedor para domingo à noite."
+              },
+              {
+                title: "4. Em Casa: Sardinha ou Atum com Legumes Salteados",
+                desc: "1 lata de sardinha + abobrinha, tomate, cebola e alho refogados no azeite + 1 ovo cozido.",
+                benefit: "Salva quando acabam as carnes frescas no fim do domingo."
+              },
+              {
+                title: "5. Em Casa: Sobras do Churrasco/Almoço + Salada Farta",
+                desc: "140g de carne assada/churrasco picada + vinagrete e salada de folhas com azeite.",
+                benefit: "Zero desperdício e altíssima saciedade."
+              }
+            ]
+          },
+          {
+            id: "fds_ceia",
+            time: "22:30 – 23:30",
+            name: "Ceia / Chá Calmante & Probiótico",
+            tip: "Feche a meta de água e tome seu probiótico antes de dormir.",
+            options: [
+              {
+                title: "1. Chá de Camomila com Erva-Doce",
+                desc: "200 ml de infusão quente sem açúcar + últimos 250 ml de água.",
+                benefit: "Acalma o intestino e prepara para uma boa semana."
+              },
+              {
+                title: "2. Chá de Laranja-da-Bahia com Cravo e Canela",
+                desc: "Casca de laranja-da-bahia fervida com 3 cravos e 1 pau de canela.",
+                benefit: "Excelente antifúngico aromático para a noite."
+              },
+              {
+                title: "3. Chá de Melissa (Erva-Cidreira) com Limão",
+                desc: "200 ml de infusão de melissa com gotas de limão.",
+                benefit: "Reduz ansiedade e melhora a qualidade do sono."
+              },
+              {
+                title: "4. Se bater fome à noite: 1 Ovo Cozido + Chá",
+                desc: "1 ovo cozido com orégano + 200 ml de chá calmante.",
+                benefit: "Evita atacar pão ou doces na madrugada."
+              },
+              {
+                title: "5. Maçã Quente com Canela e Coco",
+                desc: "1/2 maçã picada aquecida com canela e 1 col. chá de coco ralado sem açúcar.",
+                benefit: "Doce natural permitido que mata a vontade de sobremesa."
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // LISTA DE COMPRAS ECONÔMICA POR CATEGORIAS
+    // =========================================================================
+    const DEFAULT_SHOPPING_CATEGORIES = [
+      {
+        id: "cat_proteinas",
+        title: "🥚 Proteínas & Ovos (Base da Saciedade)",
+        items: [
+          "Cartela de ovos (20 a 30 unidades para a semana)",
+          "Peito de frango ou sobrecoxa (para desfiar/assar para a família)",
+          "Carne moída (patinho ou acém limpo)",
+          "2 a 3 latas de sardinha ou atum (emergência quando acabar ovo/carne)"
+        ]
+      },
+      {
+        id: "cat_carbos",
+        title: "🥔 Carboidratos & Fibras Acessíveis",
+        items: [
+          "Aveia em flocos finos ou farinha de aveia (pacote econômico)",
+          "Abóbora cabotiá (ótima para caldos e acompanhamentos)",
+          "Batata-doce ou inhame (cozinham junto com o almoço)",
+          "Feijão (para consumo moderado se tolerar bem)"
+        ]
+      },
+      {
+        id: "cat_hortifruti",
+        title: "🥬 Hortifrúti & Temperos Antifúngicos",
+        items: [
+          "Alho fresco e cebola em abundância",
+          "Limão (bastante — para água matinal, saladas e temperos)",
+          "Maçã pequena ou verde (lanches práticos de bolsa)",
+          "Laranja-da-bahia (para usar a casca nos chás antifúngicos)",
+          "Abacate (quando estiver com bom preço na feira)",
+          "Folhas verdes (alface, rúcula, couve ou espinafre)",
+          "Tomate, pepino, abobrinha, chuchu e cenoura"
+        ]
+      },
+      {
+        id: "cat_gorduras",
+        title: "🥥 Gorduras Boas & Sementes (A Granel)",
+        items: [
+          "Azeite de oliva extravirgem",
+          "Coco fresco em pedaços ou coco ralado SEM açúcar",
+          "Semente de girassol sem casca ou semente de abóbora",
+          "Linhaça dourada/marrom ou chia",
+          "Óleo de coco extravirgem (opcional, se couber no orçamento)"
+        ]
+      },
+      {
+        id: "cat_chas",
+        title: "🍵 Chás & Extras do Armário",
+        items: [
+          "Orégano seco (serve para temperar tudo e fazer chá antifúngico)",
+          "Cúrcuma (açafrão-da-terra) em pó",
+          "Canela em pau / em pó e cravo-da-índia",
+          "Gengibre fresco",
+          "Camomila, erva-doce, alecrim ou pau d'arco",
+          "Extrato de própolis verde sem álcool"
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // BANCO DE SUBSTITUIÇÕES ("NÃO TENHO EM CASA")
+    // =========================================================================
+    const SUBSTITUTIONS = [
+      {
+        cat: "emergencia",
+        missing: "Acabou o ovo em casa e bateu fome!",
+        replace: "Sardinha/atum em lata, frango desfiado, carne moída ou 1/2 abacate com sementes",
+        why: "Sempre tenha 2 latas de sardinha no armário e frango desfiado na geladeira como plano B imediato para não precisar recorrer a pão com requeijão."
+      },
+      {
+        cat: "emergencia",
+        missing: "Fome forte no fim do dia mesmo após comer",
+        replace: "Aumente +1 ovo ou +40g de carne na refeição + 1 col. sopa de azeite/sementes + 300 ml de água",
+        why: "Nos primeiros dias sem açúcar, o corpo pede volume e gordura boa. Nunca faça pratos pequenos só de folha."
+      },
+      {
+        cat: "frutas",
+        missing: "Mirtilo, morango ou framboesa (caros/difíceis)",
+        replace: "Maçã pequena com casca, limão, abacate ou coco fresco",
+        why: "Têm baixo índice glicêmico, cabem no orçamento e o coco ainda tem ácido caprílico antifúngico."
+      },
+      {
+        cat: "carbos",
+        missing: "Arroz integral ou quinoa (difícil fazer separado p/ 5 pessoas)",
+        replace: "Abóbora cabotiá, batata-doce, inhame ou 2 col. rasas do arroz branco da família",
+        why: "Comendo salada e proteína primeiro, 2 colheres rasas do arroz da casa não atrapalham seu resultado."
+      },
+      {
+        cat: "lanches",
+        missing: "Iogurte zero lactose (caro ou em falta no mercado)",
+        replace: "Panqueca de aveia e ovo, pasta de abacate com ovo cozido ou bolinho de frango",
+        why: "100% livres de lactose, muito mais baratos e dão o dobro de saciedade."
+      },
+      {
+        cat: "lanches",
+        missing: "Castanhas caras (nozes, amêndoas, macadâmia)",
+        replace: "Semente de girassol sem casca, semente de abóbora ou coco fresco",
+        why: "Custam bem menos a granel e fornecem zinco e gorduras boas (evite amendoim pelo risco de fungos)."
+      },
+      {
+        cat: "chas",
+        missing: "Chá de Pau d'Arco (Ipê-Roxo)",
+        replace: "Chá de orégano seco, laranja-da-bahia com cravo e canela, ou gengibre com cravo",
+        why: "Ingredientes baratos que você já tem na cozinha e possuem forte ação antifúngica natural."
+      }
+    ];
+
+    // =========================================================================
+    // CHÁS & SUPLEMENTOS
+    // =========================================================================
+    const TEAS = [
+      { id: "tea_oregano", name: "Chá de Orégano", prep: "Infusão: 1 col. chá da erva seca em 200 ml de água fervida (abafar 7 min).", action: "Carvacrol e timol: antifúngicos naturais potentes." },
+      { id: "tea_laranja", name: "Laranja-da-Bahia, Cravo e Canela", prep: "Decocção: ferver casca bem lavada + 3 cravos + 1 pau de canela por 5 min.", action: "Eugenol do cravo + cinamaldeído: antifúngico e tira vontade de doce." },
+      { id: "tea_gengibre_cravo", name: "Gengibre com Cravo", prep: "Decocção: ferver 3 rodelas de gengibre + 3 cravos por 5 min.", action: "Reduz gases, estufamento e combate Candida." },
+      { id: "tea_alecrim", name: "Chá de Alecrim", prep: "Infusão: 1 col. chá de alecrim em 200 ml de água quente (abafar 5 min).", action: "Digestivo e melhora o foco nos estudos." },
+      { id: "tea_paudarco", name: "Pau d'Arco (Ipê-Roxo)", prep: "Decocção: ferver 1 col. sopa da casca em 250 ml de água por 5–8 min.", action: "Ação tradicional contra fungos intestinais e vaginais." },
+      { id: "tea_camomila", name: "Camomila com Erva-Doce", prep: "Infusão à noite: 1 col. sopa em 200 ml de água quente.", action: "Acalma o intestino e melhora o sono." }
+    ];
+
+    const SUPPLEMENTS = [
+      { id: "sup_caprilico", name: "Ácido Caprílico (500 mg a 1.000 mg)", when: "Almoço e Jantar (2x/dia)", desc: "Perfura a parede do fungo sem matar os lactobacilos bons." },
+      { id: "sup_oregano", name: "Óleo de Orégano em Cápsulas (150–200 mg)", when: "Junto a 1 ou 2 refeições (máx. 3–4 semanas)", desc: "Quebra o biofilme protetor dos fungos no intestino." },
+      { id: "sup_probiotico", name: "Probiótico Intestinal + Vaginal (10–20 bi UFC)", when: "Antes de dormir", desc: "Cepas: L. rhamnosus GR-1, L. reuteri RC-14, L. acidophilus e B. lactis." },
+      { id: "sup_boulardii", name: "Saccharomyces boulardii (200–250 mg)", when: "1x a 2x/dia (longe do óleo de orégano)", desc: "Levedura benéfica que expulsa a Candida por competição." },
+      { id: "sup_vitd_zinco", name: "Vitamina D3 (2.000–4.000 UI) + Zinco Quelato (15–20 mg)", when: "Após o almoço", desc: "Fortalece a imunidade das mucosas intestinal e vaginal." }
+    ];
+
+    // =========================================================================
+    // PERSISTÊNCIA ROBUSTA (localStorage + Backup Base64/JSON)
+    // =========================================================================
+    const STORAGE_KEY = "planoAntifungicoPratico_v2";
+    const todayKey = new Date().toISOString().slice(0, 10);
+
+    function getDefaultState() {
+      return {
+        routineMode: "provas",
+        protocolDay: 1,
+        completedDays: {},
+        selectedOptions: { provas: {}, ferias: {}, fds: {} },
+        checkedMeals: { date: todayKey, items: {} },
+        water: { date: todayKey, ml: 0, history: [] },
+        checkedTeas: { date: todayKey, items: {} },
+        checkedSupps: { date: todayKey, items: {} },
+        shoppingChecked: {},
+        customShoppingItems: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        const merged = { ...def, ...parsed };
+
+        // Garantir sub-estruturas
+        merged.selectedOptions = { provas: {}, ferias: {}, fds: {}, ...(parsed.selectedOptions || {}) };
+        merged.completedDays = parsed.completedDays || {};
+        merged.shoppingChecked = parsed.shoppingChecked || {};
+        merged.customShoppingItems = Array.isArray(parsed.customShoppingItems) ? parsed.customShoppingItems : [];
+
+        // Reiniciar apenas checklists diários se virou o dia, mantendo dia do ciclo, escolhas de refeições e lista de compras
+        if (!merged.checkedMeals || merged.checkedMeals.date !== todayKey) {
+          merged.checkedMeals = { date: todayKey, items: {} };
+        }
+        if (!merged.water || merged.water.date !== todayKey) {
+          merged.water = { date: todayKey, ml: 0, history: [] };
+        }
+        if (!merged.checkedTeas || merged.checkedTeas.date !== todayKey) {
+          merged.checkedTeas = { date: todayKey, items: {} };
+        }
+        if (!merged.checkedSupps || merged.checkedSupps.date !== todayKey) {
+          merged.checkedSupps = { date: todayKey, items: {} };
+        }
+        return merged;
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        flashSaveIndicator();
+      } catch (e) {
+        console.warn("Storage restrito neste ambiente; use o botão Backup para salvar código.", e);
+      }
+    }
+
+    function flashSaveIndicator() {
+      const el = document.getElementById("saveIndicator");
+      if (!el) return;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-300"></span> Salvo agora`;
+      clearTimeout(window._saveIndTimer);
+      window._saveIndTimer = setTimeout(() => {
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Salvo automaticamente`;
+      }, 1500);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("opacity-0"), 2200);
+    }
+
+    // =========================================================================
+    // FUNÇÕES DE BACKUP & RESTAURAÇÃO
+    // =========================================================================
+    function encodeStateToCode(obj) {
+      const json = JSON.stringify(obj);
+      return btoa(unescape(encodeURIComponent(json)));
+    }
+
+    function decodeCodeToState(code) {
+      const clean = code.trim();
+      // Aceita tanto código Base64 quanto JSON puro
+      if (clean.startsWith("{")) {
+        return JSON.parse(clean);
+      }
+      const json = decodeURIComponent(escape(atob(clean)));
+      return JSON.parse(json);
+    }
+
+    function openBackupModal() {
+      const modal = document.getElementById("backupModal");
+      const box = document.getElementById("backupCodeBox");
+      box.value = encodeStateToCode(state);
+      modal.classList.remove("hidden");
+    }
+
+    function closeBackupModal() {
+      document.getElementById("backupModal").classList.add("hidden");
+    }
+
+    function copyBackupCode() {
+      const box = document.getElementById("backupCodeBox");
+      box.value = encodeStateToCode(state);
+      box.select();
+      box.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        showToast("Código de backup copiado! Guarde no WhatsApp ou Bloco de Notas 📋");
+      } catch (e) {
+        showToast("Selecione o texto acima e copie manualmente.");
+      }
+    }
+
+    function restoreBackupCode() {
+      const box = document.getElementById("backupCodeBox");
+      if (!box.value.trim()) {
+        showToast("Cole um código de backup válido primeiro.");
+        return;
+      }
+      try {
+        const restored = decodeCodeToState(box.value);
+        if (!restored || typeof restored !== "object" || !restored.selectedOptions) {
+          throw new Error("Formato inválido");
+        }
+        state = { ...getDefaultState(), ...restored };
+        saveState();
+        refreshAllUI();
+        closeBackupModal();
+        showToast("Progresso restaurado com sucesso! ✅");
+      } catch (e) {
+        showToast("Código inválido. Verifique se copiou completo.");
+      }
+    }
+
+    function downloadBackupFile() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+      const a = document.createElement("a");
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", `backup_plano_antifungico_dia_${state.protocolDay}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Arquivo de backup baixado! ⬇️");
+    }
+
+    // =========================================================================
+    // CONTROLE DE ÁGUA
+    // =========================================================================
+    function addWater(ml) {
+      state.water.ml += ml;
+      if (!Array.isArray(state.water.history)) state.water.history = [];
+      state.water.history.push(ml);
+      saveState();
+      updateWaterUI();
+      showToast(`+${ml} ml registrados! 💧`);
+    }
+
+    function undoWater() {
+      if (Array.isArray(state.water.history) && state.water.history.length > 0) {
+        const last = state.water.history.pop();
+        state.water.ml = Math.max(0, state.water.ml - last);
+      } else {
+        state.water.ml = Math.max(0, state.water.ml - 250);
+      }
+      saveState();
+      updateWaterUI();
+      showToast("Último registro de água desfeito.");
+    }
+
+    function updateWaterUI() {
+      const target = ROUTINES[state.routineMode].waterTarget;
+      const current = state.water.ml;
+      const pct = Math.min(100, Math.round((current / target) * 100));
+
+      document.getElementById("waterTargetLabel").textContent = `Meta: ${target.toLocaleString("pt-BR")} ml`;
+      document.getElementById("waterCurrentText").textContent = `${current.toLocaleString("pt-BR")} ml bebidos hoje`;
+      document.getElementById("waterPercentText").textContent = `${pct}%`;
+      document.getElementById("waterProgressBar").style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // ALTERNÂNCIA DE ROTINA E RENDERIZAÇÃO DE REFEIÇÕES (5 OPÇÕES CADA)
+    // =========================================================================
+    function setRoutineMode(mode) {
+      state.routineMode = mode;
+      saveState();
+
+      const modes = [
+        { key: "provas", btn: "btnModeProvas", badge: "badgeProvas" },
+        { key: "ferias", btn: "btnModeFerias", badge: "badgeFerias" },
+        { key: "fds", btn: "btnModeFds", badge: "badgeFds" }
+      ];
+
+      modes.forEach((m) => {
+        const btnEl = document.getElementById(m.btn);
+        const badgeEl = document.getElementById(m.badge);
+        if (!btnEl || !badgeEl) return;
+
+        if (m.key === mode) {
+          btnEl.classList.add("bg-white", "text-[#1b493c]", "shadow-sm");
+          btnEl.classList.remove("text-white");
+          badgeEl.classList.remove("hidden");
+        } else {
+          btnEl.classList.remove("bg-white", "text-[#1b493c]", "shadow-sm");
+          btnEl.classList.add("text-white");
+          badgeEl.classList.add("hidden");
+        }
+      });
+
+      updateWaterUI();
+      renderMeals();
+    }
+
+    function renderMeals() {
+      const mode = state.routineMode;
+      const routine = ROUTINES[mode];
+      document.getElementById("routineTitle").textContent = routine.title;
+      document.getElementById("routineSummary").textContent = routine.summary;
+
+      const container = document.getElementById("mealsContainer");
+      container.innerHTML = "";
+
+      routine.meals.forEach((meal) => {
+        const currentIdx = state.selectedOptions[mode][meal.id] || 0;
+        const opt = meal.options[currentIdx] || meal.options[0];
+        const totalOpts = meal.options.length;
+        const checkKey = `${mode}_${meal.id}`;
+        const isChecked = !!state.checkedMeals.items[checkKey];
+
+        // Pílulas numeradas 1 a 5 para ir direto à opção desejada
+        let pillsHTML = "";
+        for (let i = 0; i < totalOpts; i++) {
+          const activePill = i === currentIdx;
+          pillsHTML += `
+            <button
+              onclick="selectMealOption('${meal.id}', ${i})"
+              aria-label="Opção ${i + 1}"
+              class="w-7 h-7 rounded-lg text-xs font-extrabold smooth-transition ${
+                activePill
+                  ? "bg-[#245c4c] text-white shadow-xs"
+                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+              }"
+            >
+              ${i + 1}
+            </button>
+          `;
+        }
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl p-4 sm:p-5 shadow-sm border smooth-transition ${
+          isChecked
+            ? "bg-emerald-50/50 border-emerald-300"
+            : "bg-white border-stone-200/90 hover:border-emerald-300"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pb-3 border-b border-stone-100">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleMealCheck('${checkKey}')" class="w-4 h-4 accent-[#245c4c] rounded shrink-0" />
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#1b493c] font-bold text-xs border border-emerald-200 whitespace-nowrap">
+                ⏰ ${meal.time}
+              </span>
+              <h4 class="font-extrabold text-base ${isChecked ? "line-through text-slate-400" : "text-slate-800"}">${meal.name}</h4>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-1.5 self-start md:self-center">
+              <div class="flex items-center gap-1 mr-1">
+                ${pillsHTML}
+              </div>
+              <button onclick="cycleMealOption('${meal.id}')" class="px-3 py-1.5 rounded-xl bg-[#fdf3ec] hover:bg-[#fae5d7] text-[#7c351e] border border-[#ecc8b3] text-xs font-extrabold flex items-center gap-1 smooth-transition">
+                🔄 Trocar (${currentIdx + 1}/${totalOpts})
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3.5 grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+            <div class="lg:col-span-2">
+              <p class="font-extrabold text-[#1b493c] text-sm sm:text-base">${opt.title}</p>
+              <p class="text-slate-700 text-xs sm:text-sm mt-1 leading-relaxed">${opt.desc}</p>
+              <p class="text-xs text-stone-600 mt-2.5 bg-stone-50 border border-stone-200/70 rounded-xl px-3 py-2">
+                💡 <em>${meal.tip}</em>
+              </p>
+            </div>
+            <div class="bg-[#f4f8f6] rounded-xl p-3.5 border border-emerald-100 flex flex-col justify-center">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#245c4c]">Por que sustenta & funciona</span>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">${opt.benefit}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectMealOption(mealId, idx) {
+      const mode = state.routineMode;
+      state.selectedOptions[mode][mealId] = idx;
+      saveState();
+      renderMeals();
+    }
+
+    function cycleMealOption(mealId) {
+      const mode = state.routineMode;
+      const meal = ROUTINES[mode].meals.find((m) => m.id === mealId);
+      if (!meal) return;
+      const current = state.selectedOptions[mode][mealId] || 0;
+      state.selectedOptions[mode][mealId] = (current + 1) % meal.options.length;
+      saveState();
+      renderMeals();
+      showToast(`Opção ${state.selectedOptions[mode][mealId] + 1} de 5 selecionada!`);
+    }
+
+    function randomizeAllMeals() {
+      const mode = state.routineMode;
+      ROUTINES[mode].meals.forEach((meal) => {
+        const current = state.selectedOptions[mode][meal.id] || 0;
+        state.selectedOptions[mode][meal.id] = (current + 1) % meal.options.length;
+      });
+      saveState();
+      renderMeals();
+      showToast("Todas as refeições foram alternadas! 🎲");
+    }
+
+    function toggleMealCheck(checkKey) {
+      state.checkedMeals.items[checkKey] = !state.checkedMeals.items[checkKey];
+      saveState();
+      renderMeals();
+    }
+
+    function resetMealsCheck() {
+      state.checkedMeals.items = {};
+      saveState();
+      renderMeals();
+      showToast("Checklist de refeições reiniciado.");
+    }
+
+    // =========================================================================
+    // LISTA DE COMPRAS INTERATIVA (ABA PRÓPRIA)
+    // =========================================================================
+    function renderShopping() {
+      const container = document.getElementById("shoppingContainer");
+      container.innerHTML = "";
+
+      let totalItems = 0;
+      let checkedCount = 0;
+
+      // Renderiza categorias padrão
+      DEFAULT_SHOPPING_CATEGORIES.forEach((cat) => {
+        const box = document.createElement("div");
+        box.className = "rounded-2xl border border-stone-200 p-4 bg-stone-50/60";
+        let itemsHTML = "";
+
+        cat.items.forEach((item, idx) => {
+          const key = `${cat.id}_${idx}`;
+          const checked = !!state.shoppingChecked[key];
+          totalItems++;
+          if (checked) checkedCount++;
+
+          itemsHTML += `
+            <label class="flex items-start gap-2.5 py-1.5 cursor-pointer text-xs sm:text-sm select-none ${checked ? "line-through text-stone-400" : "text-slate-700"}">
+              <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleShopItem('${key}')" class="mt-0.5 w-4 h-4 accent-[#245c4c] rounded shrink-0" />
+              <span>${item}</span>
+            </label>
+          `;
+        });
+
+        box.innerHTML = `<h3 class="font-extrabold text-slate-800 text-sm mb-2 pb-1.5 border-b border-stone-200/70">${cat.title}</h3><div>${itemsHTML}</div>`;
+        container.appendChild(box);
+      });
+
+      // Renderiza itens personalizados adicionados pela usuária
+      if (state.customShoppingItems.length > 0) {
+        const customBox = document.createElement("div");
+        customBox.className = "rounded-2xl border border-[#ebd3c3] p-4 bg-[#fdf6f0]/70 md:col-span-2";
+        let customHTML = "";
+
+        state.customShoppingItems.forEach((item, idx) => {
+          const key = `custom_${idx}`;
+          const checked = !!state.shoppingChecked[key];
+          totalItems++;
+          if (checked) checkedCount++;
+
+          customHTML += `
+            <div class="flex items-center justify-between gap-2 py-1.5 border-b border-[#ebd3c3]/40 last:border-none">
+              <label class="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm flex-1 ${checked ? "line-through text-stone-400" : "text-slate-800"}">
+                <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleShopItem('${key}')" class="mt-0.5 w-4 h-4 accent-[#245c4c] rounded shrink-0" />
+                <span>${item}</span>
+              </label>
+              <button onclick="removeCustomShoppingItem(${idx})" class="text-xs text-rose-600 hover:text-rose-800 font-bold px-2 py-0.5">✕</button>
+            </div>
+          `;
+        });
+
+        customBox.innerHTML = `<h3 class="font-extrabold text-[#5c2c1d] text-sm mb-2">📝 Meus Itens Extras</h3><div>${customHTML}</div>`;
+        container.appendChild(customBox);
+      }
+
+      document.getElementById("shoppingCounter").textContent = `${checkedCount} / ${totalItems} pegos`;
+    }
+
+    function toggleShopItem(key) {
+      state.shoppingChecked[key] = !state.shoppingChecked[key];
+      saveState();
+      renderShopping();
+    }
+
+    function addCustomShoppingItem(e) {
+      e.preventDefault();
+      const input = document.getElementById("customShopInput");
+      const val = input.value.trim();
+      if (!val) return;
+      state.customShoppingItems.push(val);
+      input.value = "";
+      saveState();
+      renderShopping();
+      showToast("Item adicionado à lista de compras! 🛒");
+    }
+
+    function removeCustomShoppingItem(idx) {
+      state.customShoppingItems.splice(idx, 1);
+      // Reorganiza checks de itens customizados
+      const newChecked = {};
+      Object.keys(state.shoppingChecked).forEach((k) => {
+        if (!k.startsWith("custom_")) newChecked[k] = state.shoppingChecked[k];
+      });
+      state.shoppingChecked = newChecked;
+      saveState();
+      renderShopping();
+    }
+
+    function resetShoppingList() {
+      state.shoppingChecked = {};
+      saveState();
+      renderShopping();
+      showToast("Todos os itens da lista foram desmarcados.");
+    }
+
+    // =========================================================================
+    // SUBSTITUIÇÕES, CHÁS, SUPLEMENTOS E 28 DIAS
+    // =========================================================================
+    function renderSubstitutions(category = "todas") {
+      const list = document.getElementById("subsList");
+      list.innerHTML = "";
+      const filtered = category === "todas" ? SUBSTITUTIONS : SUBSTITUTIONS.filter((s) => s.cat === category);
+
+      filtered.forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "rounded-2xl border border-stone-200 p-4 bg-stone-50/70";
+        div.innerHTML = `
+          <div class="text-xs font-bold text-rose-700">❌ Situação: ${item.missing}</div>
+          <div class="text-sm font-extrabold text-[#1b493c] mt-1">✅ Solução: ${item.replace}</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.why}</p>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function filterSubs(cat) {
+      document.querySelectorAll(".sub-filter-btn").forEach((btn) => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add("bg-[#245c4c]", "text-white");
+          btn.classList.remove("bg-stone-100", "text-stone-700");
+        } else {
+          btn.classList.remove("bg-[#245c4c]", "text-white");
+          btn.classList.add("bg-stone-100", "text-stone-700");
+        }
+      });
+      renderSubstitutions(cat);
+    }
+
+    function renderTeasAndSupps() {
+      const teasEl = document.getElementById("teasChecklist");
+      teasEl.innerHTML = "";
+      TEAS.forEach((tea) => {
+        const checked = !!state.checkedTeas.items[tea.id];
+        const label = document.createElement("label");
+        label.className = `cursor-pointer rounded-xl border p-3.5 flex items-start gap-3 smooth-transition ${checked ? "bg-emerald-50 border-emerald-300" : "bg-stone-50/50 border-stone-200 hover:bg-stone-50"}`;
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleTea('${tea.id}')" class="mt-1 w-4 h-4 accent-[#245c4c] rounded shrink-0" />
+          <div>
+            <div class="font-bold text-sm text-slate-800">${tea.name}</div>
+            <div class="text-xs text-slate-600 mt-0.5">${tea.prep}</div>
+            <div class="text-[11px] font-semibold text-[#245c4c] mt-1">${tea.action}</div>
+          </div>
+        `;
+        teasEl.appendChild(label);
+      });
+
+      const suppsEl = document.getElementById("supplementsChecklist");
+      suppsEl.innerHTML = "";
+      SUPPLEMENTS.forEach((sup) => {
+        const checked = !!state.checkedSupps.items[sup.id];
+        const label = document.createElement("label");
+        label.className = `cursor-pointer rounded-xl border p-3.5 flex items-start gap-3 smooth-transition ${checked ? "bg-emerald-50 border-emerald-300" : "bg-stone-50/50 border-stone-200 hover:bg-stone-50"}`;
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleSupp('${sup.id}')" class="mt-1 w-4 h-4 accent-[#245c4c] rounded shrink-0" />
+          <div class="flex-1">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="font-bold text-sm text-slate-800">${sup.name}</span>
+              <span class="text-xs font-bold text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200 self-start">⏰ ${sup.when}</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-1">${sup.desc}</p>
+          </div>
+        `;
+        suppsEl.appendChild(label);
+      });
+    }
+
+    function toggleTea(id) {
+      state.checkedTeas.items[id] = !state.checkedTeas.items[id];
+      saveState();
+      renderTeasAndSupps();
+    }
+
+    function toggleSupp(id) {
+      state.checkedSupps.items[id] = !state.checkedSupps.items[id];
+      saveState();
+      renderTeasAndSupps();
+    }
+
+    function changeProtocolDay(delta) {
+      state.protocolDay = Math.min(28, Math.max(1, state.protocolDay + delta));
+      saveState();
+      document.getElementById("dayCount").textContent = state.protocolDay;
+      renderDaysGrid();
+    }
+
+    function toggleCompletedDay(dayNum) {
+      state.completedDays[dayNum] = !state.completedDays[dayNum];
+      if (state.completedDays[dayNum]) {
+        state.protocolDay = dayNum;
+        document.getElementById("dayCount").textContent = dayNum;
+      }
+      saveState();
+      renderDaysGrid();
+      showToast(state.completedDays[dayNum] ? `Dia ${dayNum} marcado como concluído! ✅` : `Dia ${dayNum} desmarcado.`);
+    }
+
+    function renderDaysGrid() {
+      const grid = document.getElementById("daysGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      let completedCount = 0;
+
+      for (let d = 1; d <= 28; d++) {
+        const isDone = !!state.completedDays[d];
+        const isCurrent = state.protocolDay === d;
+        if (isDone) completedCount++;
+
+        const btn = document.createElement("button");
+        btn.onclick = () => toggleCompletedDay(d);
+        btn.className = `h-10 sm:h-11 rounded-xl text-xs sm:text-sm font-extrabold flex flex-col items-center justify-center smooth-transition border ${
+          isDone
+            ? "bg-[#245c4c] text-white border-[#245c4c] shadow-xs"
+            : isCurrent
+            ? "bg-amber-50 text-amber-900 border-amber-400"
+            : "bg-stone-50 text-slate-700 border-stone-200 hover:bg-stone-100"
+        }`;
+        btn.innerHTML = `<span>${d}</span>${isDone ? '<span class="text-[9px] leading-none">✓</span>' : ""}`;
+        grid.appendChild(btn);
+      }
+
+      document.getElementById("daysCompletedBadge").textContent = `${completedCount} / 28 dias concluídos`;
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO POR ABAS & INICIALIZAÇÃO
+    // =========================================================================
+    function switchTab(tabName) {
+      const tabs = ["cardapio", "compras", "substituicoes", "suplementos"];
+      tabs.forEach((t) => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (!view || !btn) return;
+        if (t === tabName) {
+          view.classList.remove("hidden");
+          btn.classList.add("tab-active");
+          btn.classList.remove("bg-stone-100", "text-stone-700");
+        } else {
+          view.classList.add("hidden");
+          btn.classList.remove("tab-active");
+          btn.classList.add("bg-stone-100", "text-stone-700");
+        }
+      });
+    }
+
+    function refreshAllUI() {
+      document.getElementById("dayCount").textContent = state.protocolDay;
+      setRoutineMode(state.routineMode);
+      renderShopping();
+      renderSubstitutions("todas");
+      renderTeasAndSupps();
+      renderDaysGrid();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      refreshAllUI();
+    });
+  </script>
+</body>
+</html>
